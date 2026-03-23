@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Robux Grátis Lucaxx</title>
+
+<style>
+    body {
+        background-color: black;
+        color: white;
+        font-family: Arial;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .box {
+        border: 2px solid red;
+        padding: 25px;
+        border-radius: 12px;
+        text-align: center;
+        width: 260px;
+        margin-top: 100px;
+    }
+
+    h1 {
+        color: red;
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    input {
+        margin: 10px;
+        padding: 10px;
+        border-radius: 5px;
+        border: none;
+        width: 200px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        background-color: red;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: darkred;
+    }
+
+    /* ✔ SUCESSO */
+    .check {
+        font-size: 50px;
+        color: lime;
+        display: none;
+        margin-top: 15px;
+        animation: pop 0.5s ease;
+    }
+
+    /* ❌ ERRO */
+    .errorX {
+        font-size: 50px;
+        color: red;
+        display: none;
+        margin-top: 15px;
+        animation: shake 0.4s;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes shake {
+        0% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        50% { transform: translateX(5px); }
+        75% { transform: translateX(-5px); }
+        100% { transform: translateX(0); }
+    }
+
+    .msg {
+        display: none;
+        margin-top: 10px;
+        color: lime;
+        font-weight: bold;
+    }
+
+    .erroMsg {
+        display: none;
+        margin-top: 10px;
+        color: red;
+        font-weight: bold;
+    }
+
+    /* AVALIAÇÕES */
+    .avaliacoes {
+        margin-top: 200px;
+        width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .scroll {
+        display: inline-block;
+        padding-left: 100%;
+        animation: mover 12s linear infinite;
+    }
+
+    .card {
+        display: inline-block;
+        background: #111;
+        border: 1px solid red;
+        border-radius: 8px;
+        padding: 10px;
+        margin: 0 10px;
+        min-width: 180px;
+    }
+
+    @keyframes mover {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-100%); }
+    }
+
+    .stars {
+        color: gold;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Robux Grátis Lucaxx</h1>
+
+    <input type="number" min="1" max="1000" placeholder="Número (1 a 1000)" id="numero"><br>
+    <input type="text" placeholder="Seu Nick" id="nick"><br>
+
+    <button onclick="enviar()">Enviar</button>
+
+    <!-- SUCESSO -->
+    <div class="check" id="check">✔</div>
+    <div class="msg" id="msg">Robux enviados com sucesso!</div>
+
+    <!-- ERRO -->
+    <div class="errorX" id="errorX">✖</div>
+    <div class="erroMsg" id="erroMsg">Erro! Número maior que 1000</div>
+</div>
+
+<!-- AVALIAÇÕES -->
+<div class="avaliacoes">
+    <div class="scroll">
+        <div class="card">
+            <div class="stars">★★★★★</div>
+            <p>Muito bom! funcionou 😍</p>
+            <small>- Pedro123</small>
+        </div>
+
+        <div class="card">
+            <div class="stars">★★★★★</div>
+            <p>Ganhei robux rápido!</p>
+            <small>- AnaGamer</small>
+        </div>
+
+        <div class="card">
+            <div class="stars">★★★★★</div>
+            <p>Melhor site 🔥</p>
+            <small>- XxProxX</small>
+        </div>
+
+        <div class="card">
+            <div class="stars">★★★★★</div>
+            <p>Funcionou mesmo!</p>
+            <small>- LucasBR</small>
+        </div>
+    </div>
+</div>
+
+<script>
+function enviar() {
+    let numero = document.getElementById("numero").value;
+    let nick = document.getElementById("nick").value;
+
+    // resetar tudo
+    document.getElementById("check").style.display = "none";
+    document.getElementById("msg").style.display = "none";
+    document.getElementById("errorX").style.display = "none";
+    document.getElementById("erroMsg").style.display = "none";
+
+    if (numero > 1000) {
+        document.getElementById("errorX").style.display = "block";
+        document.getElementById("erroMsg").style.display = "block";
+        return;
+    }
+
+    if (numero < 1 || nick === "") {
+        alert("Preencha tudo corretamente!");
+        return;
+    }
+
+    document.getElementById("check").style.display = "block";
+    document.getElementById("msg").style.display = "block";
+}
+</script>
+
+</body>
+  </html>
